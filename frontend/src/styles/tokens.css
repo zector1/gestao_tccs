@@ -1,0 +1,63 @@
+/*
+ * Tokens semânticos do sistema.
+ * Para aplicar a identidade visual definitiva (Commit 23), ajuste apenas
+ * as variáveis de superfície, tinta, destaque e status abaixo.
+ */
+:root {
+  /* Superfícies */
+  --bg-canvas: #f7f7f5;
+  --surface-raised: #ffffff;
+  --surface-subtle: #f1f0ec;
+  --surface-hover: #eae9e4;
+
+  /* Tipografia & Tinta */
+  --ink-primary: #161615;
+  --ink-secondary: #4a4945;
+  --ink-muted: #6f6e69;
+  --ink-on-accent: #ffffff;
+
+  /* Bordas & Divisórias (hairline) */
+  --rule-hairline: #e2e0da;
+  --rule-strong: #c8c5bd;
+
+  /* Destaque institucional (provisório até Commit 23) */
+  --accent: #1d4e5f;
+  --accent-hover: #153b48;
+  --accent-subtle: #edf3f5;
+  --accent-ink: #163d4a;
+
+  /* Estados semânticos dos TCCs */
+  --status-draft-dot: #7a7872;
+  --status-draft-ink: #4a4945;
+  --status-draft-bg: #efeeea;
+
+  --status-sent-dot: #255f99;
+  --status-sent-ink: #1b4673;
+  --status-sent-bg: #ebf2f9;
+
+  --status-approved-dot: #276e47;
+  --status-approved-ink: #1c5234;
+  --status-approved-bg: #eaf4ee;
+
+  --status-rejected-dot: #a83232;
+  --status-rejected-ink: #852424;
+  --status-rejected-bg: #f9ebeb;
+
+  /* Alertas & Validação */
+  --danger: #a83232;
+  --danger-hover: #852424;
+  --danger-bg: #f9ebeb;
+  --warning: #8a5a14;
+  --warning-bg: #faf3e6;
+
+  /* Tipografia */
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Raios & Elevação contida */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --shadow-subtle: 0 1px 2px rgba(22, 22, 21, 0.05);
+  --shadow-overlay: 0 8px 24px rgba(22, 22, 21, 0.12);
+}
