@@ -56,7 +56,7 @@ export function AlunosPage() {
     })
 
     items.sort((a, b) => {
-      let cmp = 0
+      let cmp: number
       if (sortField === 'nome') cmp = a.nome.localeCompare(b.nome, 'pt-BR')
       else if (sortField === 'matricula') cmp = a.matricula.localeCompare(b.matricula)
       else if (sortField === 'curso') {

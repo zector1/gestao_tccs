@@ -1,6 +1,7 @@
 import { createBrowserRouter } from 'react-router-dom'
 import { AlunosPage } from '@/features/alunos/pages/AlunosPage'
 import { DashboardPage } from '@/features/dashboard/pages/DashboardPage'
+import { ProfessoresPage } from '@/features/professores/pages/ProfessoresPage'
 import { AppShell } from './AppShell'
 import { RoutePlaceholder } from './RoutePlaceholder'
 
@@ -49,13 +50,7 @@ export const router = createBrowserRouter([
       },
       {
         path: 'professores',
-        element: (
-          <RoutePlaceholder
-            title="Professores"
-            description="Listagem, busca, filtros por departamento e carga de orientações/bancas."
-            ownerHint="Em construção — Fase 7 (Commit 21)"
-          />
-        ),
+        element: <ProfessoresPage />,
       },
       {
         path: 'estrutura',

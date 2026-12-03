@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { X } from '@phosphor-icons/react'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { normalizeApiError } from '@/shared/api/client'
 import type { Aluno, Curso } from '@/shared/api/types'
@@ -15,13 +15,25 @@ interface AlunoFormModalProps {
   onSuccess?: (saved: Aluno, isEdit: boolean) => void
 }
 
-export function AlunoFormModal({
-  open,
+export function AlunoFormModal(props: AlunoFormModalProps) {
+  if (!props.open) return null
+  return (
+    <AlunoFormContent
+      key={props.aluno?.id ?? 'new'}
+      aluno={props.aluno}
+      cursos={props.cursos}
+      onClose={props.onClose}
+      onSuccess={props.onSuccess}
+    />
+  )
+}
+
+function AlunoFormContent({
   aluno,
   cursos,
   onClose,
   onSuccess,
-}: AlunoFormModalProps) {
+}: Omit<AlunoFormModalProps, 'open'>) {
   const isEdit = aluno !== null
   const createMutation = useCreateAlunoMutation()
   const updateMutation = useUpdateAlunoMutation()
@@ -30,29 +42,16 @@ export function AlunoFormModal({
   const {
     register,
     handleSubmit,
-    reset,
     setError,
     formState: { errors, isSubmitting },
   } = useForm<AlunoFormValues>({
     resolver: zodResolver(alunoSchema),
     defaultValues: {
-      nome: '',
-      matricula: '',
-      curso: cursos[0]?.id ?? 0,
-    },
-  })
-
-  useEffect(() => {
-    if (!open) return
-    setSubmitError(null)
-    reset({
       nome: aluno?.nome ?? '',
       matricula: aluno?.matricula ?? '',
       curso: aluno?.curso ?? cursos[0]?.id ?? 0,
-    })
-  }, [open, aluno, cursos, reset])
-
-  if (!open) return null
+    },
+  })
 
   const onSubmit = async (values: AlunoFormValues) => {
     setSubmitError(null)
