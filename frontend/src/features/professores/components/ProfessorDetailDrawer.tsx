@@ -75,7 +75,7 @@ export function ProfessorDetailDrawer({
                 ? `${professor.departamentoObj.nome} (${professor.departamentoObj.sigla})`
                 : `Departamento #${professor.departamento}`}
               {professor.departamentoObj?.unidadeObj
-                ? ` · ${professor.departamentoObj.unidadeObj.sigla}`
+                ? ` (${professor.departamentoObj.unidadeObj.sigla})`
                 : ''}
             </p>
           </div>
@@ -94,19 +94,19 @@ export function ProfessorDetailDrawer({
           <dl className="grid grid-cols-3 divide-x divide-[var(--rule-hairline)] rounded-[var(--radius-sm)] border border-[var(--rule-hairline)] bg-[var(--bg-canvas)] text-center">
             <div className="px-3 py-3">
               <dt className="text-[11px] text-[var(--ink-muted)]">Orientados</dt>
-              <dd className="mt-1 font-mono-code tabular-nums text-lg font-semibold text-[var(--ink-primary)]">
+              <dd className="mt-1 tabular-nums text-lg font-semibold text-[var(--ink-primary)]">
                 {workload.orientados}
               </dd>
             </div>
             <div className="px-3 py-3">
               <dt className="text-[11px] text-[var(--ink-muted)]">Coorientados</dt>
-              <dd className="mt-1 font-mono-code tabular-nums text-lg font-semibold text-[var(--ink-primary)]">
+              <dd className="mt-1 tabular-nums text-lg font-semibold text-[var(--ink-primary)]">
                 {workload.coorientados}
               </dd>
             </div>
             <div className="px-3 py-3">
               <dt className="text-[11px] text-[var(--ink-muted)]">Bancas</dt>
-              <dd className="mt-1 font-mono-code tabular-nums text-lg font-semibold text-[var(--ink-primary)]">
+              <dd className="mt-1 tabular-nums text-lg font-semibold text-[var(--ink-primary)]">
                 {workload.bancas}
               </dd>
             </div>
@@ -117,7 +117,7 @@ export function ProfessorDetailDrawer({
               <h3 className="text-sm font-semibold text-[var(--ink-primary)]">
                 TCCs e Participações em Bancas
               </h3>
-              <span className="font-mono-code tabular-nums text-xs text-[var(--ink-muted)]">
+              <span className="tabular-nums text-xs text-[var(--ink-muted)]">
                 {workload.participations.length} vínculos
               </span>
             </div>
@@ -130,18 +130,20 @@ export function ProfessorDetailDrawer({
               <ul className="mt-3 divide-y divide-[var(--rule-hairline)] rounded-[var(--radius-sm)] border border-[var(--rule-hairline)]">
                 {workload.participations.map(({ tcc, roles }) => (
                   <li key={tcc.id} className="p-3.5">
-                    <p className="text-sm font-medium text-[var(--ink-primary)]">{tcc.titulo}</p>
+                    <p className="text-sm font-medium text-[var(--ink-primary)] font-editorial">
+                      {tcc.titulo}
+                    </p>
                     <p className="mt-1 text-xs text-[var(--ink-secondary)]">
                       Discente: {alunoNameById.get(tcc.aluno) ?? `Aluno #${tcc.aluno}`}
                       {tcc.semestre_letivo_defesa ? (
                         <span className="ml-2 font-mono-code text-[var(--ink-muted)]">
-                          · {tcc.semestre_letivo_defesa}
+                          ({tcc.semestre_letivo_defesa})
                         </span>
                       ) : null}
                     </p>
                     <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-mono-code text-[11px] text-[var(--ink-muted)]">
-                        {roles.join(' · ')}
+                      <span className="text-[11px] text-[var(--ink-muted)]">
+                        {roles.join(', ')}
                       </span>
                       <Link
                         to={`/tccs?search=${encodeURIComponent(tcc.titulo)}`}

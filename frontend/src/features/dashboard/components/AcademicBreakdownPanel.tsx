@@ -8,6 +8,7 @@ import {
   type TccTipo,
 } from '@/shared/api/types'
 import { useAcademicLookup } from '@/shared/hooks/useAcademicLookup'
+import { CHART_THEME } from '@/styles/chartColors'
 
 type InstitutionalTab = 'curso' | 'departamento' | 'unidade'
 type DocenciaTab = 'orientador' | 'coorientador'
@@ -115,18 +116,22 @@ export function AcademicBreakdownPanel({
                 layout="vertical"
                 margin={{ top: 4, right: 16, left: 8, bottom: 4 }}
               >
-                <XAxis type="number" allowDecimals={false} tick={{ fontSize: 12, fill: '#6f6e69' }} />
+                <XAxis
+                  type="number"
+                  allowDecimals={false}
+                  tick={{ fontSize: 12, fill: CHART_THEME.muted }}
+                />
                 <YAxis
                   type="category"
                   dataKey="name"
                   width={175}
-                  tick={{ fontSize: 11, fill: '#161615' }}
+                  tick={{ fontSize: 11, fill: CHART_THEME.ink }}
                 />
                 <Tooltip
-                  cursor={{ fill: 'rgba(22, 22, 21, 0.04)' }}
+                  cursor={{ fill: 'rgba(16, 24, 32, 0.04)' }}
                   contentStyle={{
-                    backgroundColor: '#ffffff',
-                    borderColor: '#e2e0da',
+                    backgroundColor: CHART_THEME.tooltipBg,
+                    borderColor: CHART_THEME.tooltipBorder,
                     borderRadius: '6px',
                     fontSize: '12px',
                   }}
@@ -134,7 +139,7 @@ export function AcademicBreakdownPanel({
                 />
                 <Bar
                   dataKey="total"
-                  fill="#1d4e5f"
+                  fill={CHART_THEME.accent}
                   radius={[0, 4, 4, 0]}
                   barSize={18}
                   className={instTab === 'curso' ? 'cursor-pointer' : undefined}
@@ -231,7 +236,7 @@ export function AcademicBreakdownPanel({
                         >
                           {item.name}
                         </span>
-                        <span className="font-mono-code tabular-nums text-[var(--ink-secondary)]">
+                        <span className="tabular-nums text-[var(--ink-secondary)]">
                           {item.total}
                         </span>
                       </div>
@@ -271,7 +276,7 @@ export function AcademicBreakdownPanel({
                         className="flex w-full items-center justify-between py-1.5 text-left hover:text-[var(--accent)] disabled:cursor-default"
                       >
                         <span className="text-[var(--ink-secondary)]">{item.name}</span>
-                        <span className="font-mono-code tabular-nums font-medium text-[var(--ink-primary)]">
+                        <span className="tabular-nums font-medium text-[var(--ink-primary)]">
                           {item.total}
                         </span>
                       </button>
@@ -297,7 +302,7 @@ export function AcademicBreakdownPanel({
                         className="flex w-full items-center justify-between py-1.5 text-left hover:text-[var(--accent)] disabled:cursor-default"
                       >
                         <span className="text-[var(--ink-secondary)]">{item.name}</span>
-                        <span className="font-mono-code tabular-nums font-medium text-[var(--ink-primary)]">
+                        <span className="tabular-nums font-medium text-[var(--ink-primary)]">
                           {item.total}
                         </span>
                       </button>

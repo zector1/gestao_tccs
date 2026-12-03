@@ -160,7 +160,7 @@ export function AlunosPage() {
           ))}
         </select>
 
-        <span className="font-mono-code tabular-nums text-xs text-[var(--ink-muted)]">
+        <span className="tabular-nums text-xs text-[var(--ink-muted)]">
           {filtered.length} {filtered.length === 1 ? 'registro' : 'registros'}
         </span>
       </div>
@@ -253,7 +253,7 @@ export function AlunosPage() {
                           `#${aluno.curso}`
                         )}
                       </td>
-                      <td className="px-4 py-3 text-right font-mono-code tabular-nums text-xs text-[var(--ink-primary)]">
+                      <td className="px-4 py-3 text-right tabular-nums text-xs text-[var(--ink-primary)]">
                         {count}
                       </td>
                     </tr>
@@ -286,7 +286,7 @@ export function AlunosPage() {
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="font-mono-code tabular-nums">
+            <span className="tabular-nums">
               Página {safePage} de {totalPages}
             </span>
             <div className="flex gap-1.5">

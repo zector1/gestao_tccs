@@ -8,6 +8,7 @@ import {
   YAxis,
 } from 'recharts'
 import { TCC_SEMESTRES } from '@/shared/api/types'
+import { CHART_THEME } from '@/styles/chartColors'
 
 interface SemesterDatum {
   semestre: string
@@ -40,7 +41,7 @@ export function SemesterTimelineChart({
         <h2 className="text-base font-semibold text-[var(--ink-primary)]">
           Evolução por Semestre de Defesa
         </h2>
-        <span className="font-mono-code tabular-nums text-xs text-[var(--ink-muted)]">
+        <span className="tabular-nums text-xs text-[var(--ink-muted)]">
           {data.length} períodos
         </span>
       </div>
@@ -53,16 +54,16 @@ export function SemesterTimelineChart({
         <div className="mt-4 h-64 w-full">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={data} margin={{ top: 8, right: 16, left: -12, bottom: 4 }}>
-              <CartesianGrid stroke="#e2e0da" strokeDasharray="3 3" vertical={false} />
+              <CartesianGrid stroke={CHART_THEME.grid} strokeDasharray="3 3" vertical={false} />
               <XAxis
                 dataKey="semestre"
-                tick={{ fontSize: 11, fill: '#6f6e69', fontFamily: 'IBM Plex Mono' }}
+                tick={{ fontSize: 11, fill: CHART_THEME.muted, fontFamily: 'IBM Plex Mono' }}
               />
-              <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: '#6f6e69' }} />
+              <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: CHART_THEME.muted }} />
               <Tooltip
                 contentStyle={{
-                  backgroundColor: '#ffffff',
-                  borderColor: '#e2e0da',
+                  backgroundColor: CHART_THEME.tooltipBg,
+                  borderColor: CHART_THEME.tooltipBorder,
                   borderRadius: '6px',
                   fontSize: '12px',
                 }}
@@ -71,9 +72,9 @@ export function SemesterTimelineChart({
               <Line
                 type="monotone"
                 dataKey="total"
-                stroke="#1d4e5f"
+                stroke={CHART_THEME.accent}
                 strokeWidth={2}
-                dot={{ r: 3.5, fill: '#1d4e5f', strokeWidth: 0 }}
+                dot={{ r: 3.5, fill: CHART_THEME.accent, strokeWidth: 0 }}
                 activeDot={{
                   r: 5,
                   cursor: onSelectSemestre ? 'pointer' : undefined,

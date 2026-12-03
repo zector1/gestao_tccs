@@ -1,18 +1,12 @@
 import { Bar, BarChart, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { TCC_STATUS_OPTIONS, type TccStatus } from '@/shared/api/types'
+import { CHART_THEME } from '@/styles/chartColors'
 
 interface StatusDatum {
   statusKey: TccStatus
   label: string
   total: number
   color: string
-}
-
-const STATUS_BAR_COLORS: Record<TccStatus, string> = {
-  '0': '#7a7872',
-  '1': '#255f99',
-  '2': '#276e47',
-  '3': '#a83232',
 }
 
 interface StatusDistributionChartProps {
@@ -30,14 +24,14 @@ export function StatusDistributionChart({
     statusKey: opt.value,
     label: opt.label,
     total: porStatus[opt.label] ?? 0,
-    color: STATUS_BAR_COLORS[opt.value],
+    color: CHART_THEME.status[opt.value],
   }))
 
   return (
     <section className="rounded-[var(--radius-md)] border border-[var(--rule-hairline)] bg-[var(--surface-raised)] p-5">
       <div className="flex items-baseline justify-between gap-2 border-b border-[var(--rule-hairline)] pb-3">
         <h2 className="text-base font-semibold text-[var(--ink-primary)]">Distribuição por Status</h2>
-        <span className="font-mono-code tabular-nums text-xs text-[var(--ink-muted)]">
+        <span className="tabular-nums text-xs text-[var(--ink-muted)]">
           {totalGeral} trabalhos
         </span>
       </div>
@@ -45,18 +39,22 @@ export function StatusDistributionChart({
       <div className="mt-4 h-52 w-full">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} layout="vertical" margin={{ top: 4, right: 16, left: 8, bottom: 4 }}>
-            <XAxis type="number" allowDecimals={false} tick={{ fontSize: 12, fill: '#6f6e69' }} />
+            <XAxis
+              type="number"
+              allowDecimals={false}
+              tick={{ fontSize: 12, fill: CHART_THEME.muted }}
+            />
             <YAxis
               type="category"
               dataKey="label"
               width={112}
-              tick={{ fontSize: 12, fill: '#161615' }}
+              tick={{ fontSize: 12, fill: CHART_THEME.ink }}
             />
             <Tooltip
-              cursor={{ fill: 'rgba(22, 22, 21, 0.04)' }}
+              cursor={{ fill: 'rgba(16, 24, 32, 0.04)' }}
               contentStyle={{
-                backgroundColor: '#ffffff',
-                borderColor: '#e2e0da',
+                backgroundColor: CHART_THEME.tooltipBg,
+                borderColor: CHART_THEME.tooltipBorder,
                 borderRadius: '6px',
                 fontSize: '12px',
               }}
@@ -100,7 +98,7 @@ export function StatusDistributionChart({
                   />
                   <span>{item.label}</span>
                 </span>
-                <span className="font-mono-code tabular-nums text-[var(--ink-primary)]">
+                <span className="tabular-nums text-[var(--ink-primary)]">
                   {item.total} ({pct}%)
                 </span>
               </button>

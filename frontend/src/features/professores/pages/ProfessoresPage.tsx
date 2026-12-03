@@ -241,7 +241,7 @@ export function ProfessoresPage() {
           <option value="">Todas as unidades</option>
           {unidades.map((u) => (
             <option key={u.id} value={String(u.id)}>
-              {u.sigla} — {u.nome}
+              {u.sigla}: {u.nome}
             </option>
           ))}
         </select>
@@ -263,7 +263,7 @@ export function ProfessoresPage() {
           ))}
         </select>
 
-        <span className="font-mono-code tabular-nums text-xs text-[var(--ink-muted)]">
+        <span className="tabular-nums text-xs text-[var(--ink-muted)]">
           {filtered.length} {filtered.length === 1 ? 'docente' : 'docentes'}
         </span>
       </div>
@@ -358,7 +358,7 @@ export function ProfessoresPage() {
                             <span className="font-mono-code text-xs text-[var(--ink-muted)]">
                               ({prof.departamentoObj.sigla}
                               {prof.departamentoObj.unidadeObj
-                                ? ` · ${prof.departamentoObj.unidadeObj.sigla}`
+                                ? ` / ${prof.departamentoObj.unidadeObj.sigla}`
                                 : ''}
                               )
                             </span>
@@ -367,13 +367,13 @@ export function ProfessoresPage() {
                           `#${prof.departamento}`
                         )}
                       </td>
-                      <td className="px-4 py-3 text-right font-mono-code tabular-nums text-xs text-[var(--ink-primary)]">
+                      <td className="px-4 py-3 text-right tabular-nums text-xs text-[var(--ink-primary)]">
                         {w.orientados}
                       </td>
-                      <td className="px-4 py-3 text-right font-mono-code tabular-nums text-xs text-[var(--ink-secondary)]">
+                      <td className="px-4 py-3 text-right tabular-nums text-xs text-[var(--ink-secondary)]">
                         {w.coorientados}
                       </td>
-                      <td className="px-4 py-3 text-right font-mono-code tabular-nums text-xs text-[var(--ink-primary)]">
+                      <td className="px-4 py-3 text-right tabular-nums text-xs text-[var(--ink-primary)]">
                         {w.bancas}
                       </td>
                     </tr>
@@ -406,7 +406,7 @@ export function ProfessoresPage() {
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="font-mono-code tabular-nums">
+            <span className="tabular-nums">
               Página {safePage} de {totalPages}
             </span>
             <div className="flex gap-1.5">

@@ -90,7 +90,7 @@ export function AlunoDetailDrawer({
             <div>
               <dt className="text-xs text-[var(--ink-muted)]">Código / Sigla</dt>
               <dd className="mt-1 font-mono-code text-xs text-[var(--ink-secondary)]">
-                {aluno.cursoObj ? `${aluno.cursoObj.sigla} · ${aluno.cursoObj.codigo}` : '—'}
+                {aluno.cursoObj ? `${aluno.cursoObj.sigla} (${aluno.cursoObj.codigo})` : '—'}
               </dd>
             </div>
           </dl>
@@ -100,7 +100,7 @@ export function AlunoDetailDrawer({
               <h3 className="text-sm font-semibold text-[var(--ink-primary)]">
                 Histórico de TCCs
               </h3>
-              <span className="font-mono-code tabular-nums text-xs text-[var(--ink-muted)]">
+              <span className="tabular-nums text-xs text-[var(--ink-muted)]">
                 {tccsDoAluno.length} {tccsDoAluno.length === 1 ? 'trabalho' : 'trabalhos'}
               </span>
             </div>
@@ -114,7 +114,9 @@ export function AlunoDetailDrawer({
                 {tccsDoAluno.map((tcc) => (
                   <li key={tcc.id} className="p-3.5">
                     <div className="flex items-start justify-between gap-3">
-                      <p className="text-sm font-medium text-[var(--ink-primary)]">{tcc.titulo}</p>
+                      <p className="text-sm font-medium text-[var(--ink-primary)] font-editorial">
+                      {tcc.titulo}
+                    </p>
                       <span className="inline-flex shrink-0 items-center gap-1.5 text-xs text-[var(--ink-secondary)]">
                         <span
                           className="inline-block h-2 w-2 rounded-full"
@@ -128,7 +130,7 @@ export function AlunoDetailDrawer({
                       {professorNameById.get(tcc.orientador) ?? `Professor #${tcc.orientador}`}
                       {tcc.semestre_letivo_defesa ? (
                         <span className="ml-2 font-mono-code text-[var(--ink-muted)]">
-                          · {tcc.semestre_letivo_defesa}
+                          ({tcc.semestre_letivo_defesa})
                         </span>
                       ) : null}
                     </p>

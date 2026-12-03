@@ -23,34 +23,34 @@ export function SummaryLedger({
     {
       label: 'Total de TCCs',
       value: String(totalGeral),
-      detail: 'Registrados na API',
+      detail: 'Trabalhos no catálogo',
     },
     {
       label: 'Taxa de Aprovação',
       value: `${taxaAprovacao}%`,
-      detail: `${aprovados} aprovados`,
+      detail: `${aprovados} trabalhos aprovados`,
     },
     {
       label: 'Em Andamento',
       value: String(emAndamento),
-      detail: `${emElaboracao} em elaboração · ${enviados} enviados`,
+      detail: `${emElaboracao} em elaboração e ${enviados} enviados`,
     },
     {
       label: 'Com PDF Anexado',
-      value: `${comPdf}`,
-      detail: `${percPdf}% do acervo possui documento`,
+      value: String(comPdf),
+      detail: `${percPdf}% do catálogo possui documento`,
     },
   ]
 
   return (
     <section
       aria-label="Indicadores gerais de TCCs"
-      className="ledger-grid grid-cols-1 divide-y divide-[var(--rule-hairline)] rounded-[var(--radius-md)] border border-[var(--rule-hairline)] sm:grid-cols-2 sm:divide-y-0 sm:divide-x lg:grid-cols-4"
+      className="ledger-grid grid-cols-1 divide-y divide-[var(--rule-hairline)] rounded-[var(--radius-md)] sm:grid-cols-2 sm:divide-y-0 sm:divide-x lg:grid-cols-4"
     >
       {entries.map((entry) => (
         <div key={entry.label} className="px-5 py-4">
           <p className="text-xs font-medium text-[var(--ink-muted)]">{entry.label}</p>
-          <p className="mt-1.5 font-mono-code tabular-nums text-2xl font-semibold text-[var(--ink-primary)]">
+          <p className="mt-1.5 tabular-nums text-3xl font-semibold tracking-tight text-[var(--ink-primary)]">
             {entry.value}
           </p>
           <p className="mt-1 text-xs text-[var(--ink-secondary)]">{entry.detail}</p>

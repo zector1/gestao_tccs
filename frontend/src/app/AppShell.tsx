@@ -78,8 +78,8 @@ export function AppShell() {
       >
         <div className="flex h-14 items-center justify-between border-b border-[var(--rule-hairline)] px-4">
           <Link to="/" className="flex items-center gap-2.5 text-sm font-semibold tracking-tight">
-            <span className="inline-flex h-6 w-6 items-center justify-center rounded-[var(--radius-sm)] bg-[var(--ink-primary)] font-mono-code text-xs text-[var(--ink-on-accent)]">
-              T
+            <span className="inline-flex h-6 w-6 items-center justify-center rounded-[var(--radius-sm)] bg-[var(--accent)] font-serif text-xs font-semibold text-[var(--ink-on-accent)]">
+              A
             </span>
             <span>Acervo TCC</span>
           </Link>
@@ -115,7 +115,7 @@ export function AppShell() {
                   <span>{item.label}</span>
                 </span>
                 {typeof item.count === 'number' ? (
-                  <span className="font-mono-code tabular-nums text-xs text-[var(--ink-muted)]">
+                  <span className="tabular-nums text-xs text-[var(--ink-muted)]">
                     {item.count}
                   </span>
                 ) : null}
@@ -125,8 +125,8 @@ export function AppShell() {
         </nav>
 
         <div className="border-t border-[var(--rule-hairline)] px-4 py-3 text-xs text-[var(--ink-muted)]">
-          <p className="font-medium text-[var(--ink-secondary)]">GAC116 — Programação Web</p>
-          <p className="mt-0.5 font-mono-code">DRF + React TS</p>
+          <p className="font-medium text-[var(--ink-secondary)]">Secretaria de TCCs</p>
+          <p className="mt-0.5">Programação Web (GAC116)</p>
         </div>
       </aside>
 

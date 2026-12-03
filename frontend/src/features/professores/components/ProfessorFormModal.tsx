@@ -142,7 +142,7 @@ function ProfessorFormContent({
               {departamentos.map((depto) => (
                 <option key={depto.id} value={depto.id}>
                   {depto.nome} ({depto.sigla}
-                  {depto.unidadeObj ? ` · ${depto.unidadeObj.sigla}` : ''})
+                  {depto.unidadeObj ? ` / ${depto.unidadeObj.sigla}` : ''})
                 </option>
               ))}
             </select>

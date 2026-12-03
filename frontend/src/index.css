@@ -32,14 +32,22 @@
   font-family: var(--font-mono);
 }
 
+.font-editorial {
+  font-family: var(--font-serif);
+  line-height: 1.65;
+  max-width: 72ch;
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Ledger horizontal sem cards idênticos */
+/* Ledger horizontal com ênfase tipográfica sem cards idênticos */
 .ledger-grid {
   display: grid;
-  border-top: 1px solid var(--rule-hairline);
+  border-top: 2px solid var(--accent);
+  border-right: 1px solid var(--rule-hairline);
   border-bottom: 1px solid var(--rule-hairline);
+  border-left: 1px solid var(--rule-hairline);
   background-color: var(--surface-raised);
 }
