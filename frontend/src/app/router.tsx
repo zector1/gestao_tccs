@@ -1,9 +1,12 @@
 import { createBrowserRouter } from 'react-router-dom'
 import { AlunosPage } from '@/features/alunos/pages/AlunosPage'
 import { DashboardPage } from '@/features/dashboard/pages/DashboardPage'
+import { EstruturaPage } from '@/features/estrutura/pages/EstruturaPage'
 import { ProfessoresPage } from '@/features/professores/pages/ProfessoresPage'
+import { TccCreatePage } from '@/features/tccs/pages/TccCreatePage'
+import { TccEditPage } from '@/features/tccs/pages/TccEditPage'
+import { TccsPage } from '@/features/tccs/pages/TccsPage'
 import { AppShell } from './AppShell'
-import { RoutePlaceholder } from './RoutePlaceholder'
 
 export const router = createBrowserRouter([
   {
@@ -16,33 +19,15 @@ export const router = createBrowserRouter([
       },
       {
         path: 'tccs',
-        element: (
-          <RoutePlaceholder
-            title="Trabalhos de Conclusão de Curso"
-            description="Listagem filtrável, visualização em tabela/Kanban, detalhes e preview de PDF."
-            ownerHint="Módulo atribuído ao Daniel — Fases 4 e 5 (Commits 12–17)"
-          />
-        ),
+        element: <TccsPage />,
       },
       {
         path: 'tccs/novo',
-        element: (
-          <RoutePlaceholder
-            title="Cadastrar TCC"
-            description="Fluxo de cadastro em 3 etapas com upload de PDF."
-            ownerHint="Módulo atribuído ao Daniel — Fase 4 (Commit 15)"
-          />
-        ),
+        element: <TccCreatePage />,
       },
       {
         path: 'tccs/:id/editar',
-        element: (
-          <RoutePlaceholder
-            title="Editar TCC"
-            description="Edição de metadados, banca examinadora e documento PDF."
-            ownerHint="Módulo atribuído ao Daniel — Fase 4 (Commit 15)"
-          />
-        ),
+        element: <TccEditPage />,
       },
       {
         path: 'alunos',
@@ -54,13 +39,7 @@ export const router = createBrowserRouter([
       },
       {
         path: 'estrutura',
-        element: (
-          <RoutePlaceholder
-            title="Estrutura Acadêmica"
-            description="Gestão de Unidades Acadêmicas, Departamentos e Cursos."
-            ownerHint="Módulo atribuído ao Daniel — Fase 7 (Commit 22)"
-          />
-        ),
+        element: <EstruturaPage />,
       },
     ],
   },
