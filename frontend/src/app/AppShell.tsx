@@ -11,25 +11,46 @@ import {
 } from '@phosphor-icons/react'
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet } from 'react-router-dom'
+import {
+  useAlunosQuery,
+  useCursosQuery,
+  useDepartamentosQuery,
+  useProfessoresQuery,
+  useTccsQuery,
+  useUnidadesQuery,
+} from '@/shared/hooks/queries'
 
 interface NavItem {
   to: string
   label: string
   icon: typeof ChartBar
   end?: boolean
+  count?: number
 }
-
-const NAV_ITEMS: NavItem[] = [
-  { to: '/', label: 'Dashboard', icon: ChartBar, end: true },
-  { to: '/tccs', label: 'TCCs', icon: Books },
-  { to: '/alunos', label: 'Alunos', icon: Student },
-  { to: '/professores', label: 'Professores', icon: ChalkboardTeacher },
-  { to: '/estrutura', label: 'Estrutura', icon: Buildings },
-]
 
 export function AppShell() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
+
+  const { data: tccs } = useTccsQuery()
+  const { data: alunos } = useAlunosQuery()
+  const { data: professores } = useProfessoresQuery()
+  const { data: cursos } = useCursosQuery()
+  const { data: departamentos } = useDepartamentosQuery()
+  const { data: unidades } = useUnidadesQuery()
+
+  const estruturaCount =
+    unidades && departamentos && cursos
+      ? unidades.length + departamentos.length + cursos.length
+      : undefined
+
+  const navItems: NavItem[] = [
+    { to: '/', label: 'Dashboard', icon: ChartBar, end: true },
+    { to: '/tccs', label: 'TCCs', icon: Books, count: tccs?.length },
+    { to: '/alunos', label: 'Alunos', icon: Student, count: alunos?.length },
+    { to: '/professores', label: 'Professores', icon: ChalkboardTeacher, count: professores?.length },
+    { to: '/estrutura', label: 'Estrutura', icon: Buildings, count: estruturaCount },
+  ]
 
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
@@ -73,7 +94,7 @@ export function AppShell() {
         </div>
 
         <nav aria-label="Navegação principal" className="flex-1 space-y-1 p-3">
-          {NAV_ITEMS.map((item) => {
+          {navItems.map((item) => {
             const Icon = item.icon
             return (
               <NavLink
@@ -82,15 +103,22 @@ export function AppShell() {
                 end={item.end}
                 onClick={() => setMobileMenuOpen(false)}
                 className={({ isActive }) =>
-                  `flex items-center gap-2.5 rounded-[var(--radius-sm)] px-3 py-2 text-sm font-medium transition-colors ${
+                  `flex items-center justify-between gap-2 rounded-[var(--radius-sm)] px-3 py-2 text-sm font-medium transition-colors ${
                     isActive
                       ? 'bg-[var(--accent-subtle)] text-[var(--accent-ink)]'
                       : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)]'
                   }`
                 }
               >
-                <Icon size={18} weight="regular" />
-                <span>{item.label}</span>
+                <span className="flex items-center gap-2.5">
+                  <Icon size={18} weight="regular" />
+                  <span>{item.label}</span>
+                </span>
+                {typeof item.count === 'number' ? (
+                  <span className="font-mono-code tabular-nums text-xs text-[var(--ink-muted)]">
+                    {item.count}
+                  </span>
+                ) : null}
               </NavLink>
             )
           })}
