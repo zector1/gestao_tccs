@@ -1,4 +1,5 @@
 import { createBrowserRouter } from 'react-router-dom'
+import { DashboardPage } from '@/features/dashboard/pages/DashboardPage'
 import { AppShell } from './AppShell'
 import { RoutePlaceholder } from './RoutePlaceholder'
 
@@ -9,13 +10,7 @@ export const router = createBrowserRouter([
     children: [
       {
         index: true,
-        element: (
-          <RoutePlaceholder
-            title="Dashboard"
-            description="Painel analítico com indicadores e recortes de TCCs."
-            ownerHint="Em construção — Fase 6 (Commits 18 e 19)"
-          />
-        ),
+        element: <DashboardPage />,
       },
       {
         path: 'tccs',
