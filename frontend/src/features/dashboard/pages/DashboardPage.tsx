@@ -1,12 +1,25 @@
+import { useCallback } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { normalizeApiError } from '@/shared/api/client'
+import type { TccStatus } from '@/shared/api/types'
 import { useEstatisticasQuery, useTccsQuery } from '@/shared/hooks/queries'
+import { AcademicBreakdownPanel } from '../components/AcademicBreakdownPanel'
 import { SemesterTimelineChart } from '../components/SemesterTimelineChart'
 import { StatusDistributionChart } from '../components/StatusDistributionChart'
 import { SummaryLedger } from '../components/SummaryLedger'
 
 export function DashboardPage() {
+  const navigate = useNavigate()
   const statsQuery = useEstatisticasQuery()
   const tccsQuery = useTccsQuery()
+
+  const navigateWithFilter = useCallback(
+    (params: Record<string, string>) => {
+      const search = new URLSearchParams(params).toString()
+      void navigate(`/tccs?${search}`)
+    },
+    [navigate],
+  )
 
   if (statsQuery.isLoading) {
     return (
@@ -71,12 +84,18 @@ export function DashboardPage() {
           <StatusDistributionChart
             porStatus={stats.por_status}
             totalGeral={stats.total_geral}
+            onSelectStatus={(status: TccStatus) => navigateWithFilter({ status })}
           />
         </div>
         <div className="lg:col-span-7">
-          <SemesterTimelineChart porSemestre={stats.por_semestre} />
+          <SemesterTimelineChart
+            porSemestre={stats.por_semestre}
+            onSelectSemestre={(semestre: string) => navigateWithFilter({ semestre })}
+          />
         </div>
       </div>
+
+      <AcademicBreakdownPanel stats={stats} onNavigateFilter={navigateWithFilter} />
     </div>
   )
 }
