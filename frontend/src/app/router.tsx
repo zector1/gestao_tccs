@@ -1,4 +1,5 @@
 import { createBrowserRouter } from 'react-router-dom'
+import { AlunosPage } from '@/features/alunos/pages/AlunosPage'
 import { DashboardPage } from '@/features/dashboard/pages/DashboardPage'
 import { AppShell } from './AppShell'
 import { RoutePlaceholder } from './RoutePlaceholder'
@@ -44,13 +45,7 @@ export const router = createBrowserRouter([
       },
       {
         path: 'alunos',
-        element: (
-          <RoutePlaceholder
-            title="Alunos"
-            description="Listagem, busca por matrícula/nome, cadastro e histórico de TCCs."
-            ownerHint="Em construção — Fase 7 (Commit 20)"
-          />
-        ),
+        element: <AlunosPage />,
       },
       {
         path: 'professores',
