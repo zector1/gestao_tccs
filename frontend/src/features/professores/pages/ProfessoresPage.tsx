@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowUp, MagnifyingGlass, Plus } from '@phosphor-icons/react'
 import { useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { normalizeApiError } from '@/shared/api/client'
 import type { Professor } from '@/shared/api/types'
 import { useTccsQuery } from '@/shared/hooks/queries'
@@ -33,7 +34,19 @@ export function ProfessoresPage() {
   } = useAcademicLookup()
   const tccsQuery = useTccsQuery()
 
-  const [search, setSearch] = useState('')
+  const [searchParams, setSearchParams] = useSearchParams()
+  const search = searchParams.get('q') ?? ''
+  const setSearch = (value: string) => {
+    setSearchParams(
+      (previous) => {
+        const next = new URLSearchParams(previous)
+        if (value) next.set('q', value)
+        else next.delete('q')
+        return next
+      },
+      { replace: true },
+    )
+  }
   const [unidadeFilter, setUnidadeFilter] = useState('')
   const [deptoFilter, setDeptoFilter] = useState('')
   const [sortField, setSortField] = useState<SortField>('nome')

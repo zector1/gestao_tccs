@@ -11,6 +11,7 @@ import {
 } from '@phosphor-icons/react'
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet } from 'react-router-dom'
+import { CommandSearchModal } from '@/features/search/CommandSearchModal'
 import {
   useAlunosQuery,
   useCursosQuery,
@@ -182,36 +183,8 @@ export function AppShell() {
         </main>
       </div>
 
-      {/* Ponto de encaixe da Busca Global (Commit 11 — Daniel) */}
-      {searchOpen ? (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Busca global"
-          className="fixed inset-0 z-50 flex items-start justify-center bg-black/35 px-4 pt-20"
-          onClick={() => setSearchOpen(false)}
-        >
-          <div
-            className="w-full max-w-lg rounded-[var(--radius-md)] border border-[var(--rule-hairline)] bg-[var(--surface-raised)] p-5 shadow-[var(--shadow-overlay)]"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div className="flex items-center justify-between border-b border-[var(--rule-hairline)] pb-3">
-              <h2 className="text-sm font-semibold text-[var(--ink-primary)]">Busca Global</h2>
-              <button
-                type="button"
-                onClick={() => setSearchOpen(false)}
-                aria-label="Fechar busca"
-                className="rounded-[var(--radius-sm)] p-1 text-[var(--ink-muted)] hover:bg-[var(--surface-hover)]"
-              >
-                <X size={16} />
-              </button>
-            </div>
-            <p className="mt-3 text-sm text-[var(--ink-secondary)]">
-              O modal unificado para TCCs, Alunos, Professores, Cursos, Departamentos e Unidades será conectado aqui no Commit 11.
-            </p>
-          </div>
-        </div>
-      ) : null}
+      {/* Busca global unificada nas seis entidades */}
+      <CommandSearchModal open={searchOpen} onOpenChange={setSearchOpen} />
     </div>
   )
 }

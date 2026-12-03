@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowUp, MagnifyingGlass, Plus } from '@phosphor-icons/react'
 import { useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { normalizeApiError } from '@/shared/api/client'
 import type { Aluno, TCC } from '@/shared/api/types'
 import { useTccsQuery } from '@/shared/hooks/queries'
@@ -14,7 +15,19 @@ export function AlunosPage() {
   const { alunos, cursos, professores, hydrateAluno, isLoading, error } = useAcademicLookup()
   const tccsQuery = useTccsQuery()
 
-  const [search, setSearch] = useState('')
+  const [searchParams, setSearchParams] = useSearchParams()
+  const search = searchParams.get('q') ?? ''
+  const setSearch = (value: string) => {
+    setSearchParams(
+      (previous) => {
+        const next = new URLSearchParams(previous)
+        if (value) next.set('q', value)
+        else next.delete('q')
+        return next
+      },
+      { replace: true },
+    )
+  }
   const [cursoFilter, setCursoFilter] = useState<string>('')
   const [sortField, setSortField] = useState<SortField>('nome')
   const [sortDir, setSortDir] = useState<SortDir>('asc')
